@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <link href="./output.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="font-[Poppins] bg-gray-100">
+
+  <!-- NAVBAR -->
+  <nav class="flex items-center justify-between px-6 py-4 bg-white shadow-md sticky top-0 z-50">
+    <a href="index.html">
+      <img src="/src/Assest/New folder/Logo.png" alt="Logo" class="w-24 h-10">
+    </a>
+
+    <div class="flex gap-6 items-center">
+      <a href="cyber.html" class="text-gray-800 hover:text-blue-800">Home</a>
+      <a href="product.html" class="text-gray-800 hover:text-blue-800">Products</a>
+      <a href="about.html" class="text-gray-800 hover:text-blue-800">About</a>
+      <a href="contact.html" class="text-blue-800 font-semibold">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="bg-blue-800 text-white text-center py-20 px-6">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
+    <p class="text-lg max-w-2xl mx-auto">
+      We'd love to hear from you. Send us a message and we’ll respond as soon as possible.
+    </p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+      <!-- Contact Info -->
+      <div>
+        <h2 class="text-2xl font-bold mb-6">Get In Touch</h2>
+
+        <div class="space-y-4 text-gray-700">
+          <p><strong>Email:</strong> support@cyberspace.com</p>
+          <p><strong>Phone:</strong> +234 800 000 0000</p>
+          <p><strong>Address:</strong> Lagos, Nigeria</p>
+          <p>Customer service: Monday – Friday, 9:00 AM – 6:00 PM.</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-white shadow-lg rounded-lg p-8">
+        <h2 class="text-2xl font-bold mb-6">Send a Message</h2>
+
+        <form id="contactForm" class="space-y-6">
+
+          <div>
+            <label class="block mb-2 font-medium">Full Name</label>
+            <input type="text" id="name"
+              class="w-full border px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-800"
+              placeholder="Enter your name">
+          </div>
+
+          <div>
+            <label class="block mb-2 font-medium">Email</label>
+            <input type="email" id="email"
+              class="w-full border px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-800"
+              placeholder="Enter your email">
+          </div>
+
+          <div>
+            <label class="block mb-2 font-medium">Message</label>
+            <textarea id="message" rows="4"
+              class="w-full border px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-800"
+              placeholder="Write your message..."></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-blue-800 text-white py-3 rounded hover:bg-blue-700 transition">
+            Send Message
+          </button>
+
+          <!-- Message Box -->
+          <p id="messageBox" class="text-center font-medium"></p>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white py-6 text-center">
+    <p>&copy; 2026 CyberSpace. All rights reserved.</p>
+  </footer>
+
+  <script src="contactus.js"></script>
+</body>
+</html>

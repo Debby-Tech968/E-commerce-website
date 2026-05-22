@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phones page</title>
+    <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+
+  <!-- NAVBAR -->
+  <nav class="hidden xl:flex justify-between items-center px-16 py-6 bg-white shadow-md sticky top-0 z-50">
+
+    <div class="flex items-center gap-8">
+      <a href="/src/index.html"><img src="/src/Assest/New folder/Logo.png" alt=""> </a>
+
+      <input type="text"
+        placeholder="Search products..."
+        class="outline-none rounded-lg px-4 py-2 bg-gray-100 w-72 focus:ring-2 focus:ring-black">
+    </div>
+
+    <div class="flex items-center gap-8 font-medium">
+      <a href="" class="hover:text-gray-600 transition">Home</a>
+      <a href="#" class="text-black font-semibold border-b-2 border-black pb-1">Product</a>
+      <a href="#" class="hover:text-gray-600 transition">About</a>
+      <a href="#" class="hover:text-gray-600 transition">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-6 relative">
+      <div class="relative">
+        <img src="/src/Assest/New folder/32px/Cart.png" alt="" class="w-6 cursor-pointer">
+        <span class="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+          0
+        </span>
+      </div>
+
+      <img src="/src/Assest/New folder/32px/Favorites.png" alt="" class="w-6 cursor-pointer">
+      <img src="/src/Assest/New folder/32px/User.png" alt="" class="w-6 cursor-pointer">
+    </div>
+  </nav>
+
+
+  <!-- MAIN CONTENT -->
+  <div class="flex flex-col xl:flex-row gap-10 px-6 xl:px-16 py-10">
+
+    <!-- FILTER SIDEBAR -->
+    <div class="bg-white shadow-lg rounded-2xl p-6 w-full xl:w-72 h-fit">
+
+      <h1 class="font-bold text-2xl mb-6">Filters</h1>
+
+      <!-- Category -->
+      <div class="mb-6">
+        <h2 class="font-semibold mb-2">Category</h2>
+        <select class="border border-gray-300 rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-black" id="categoryFilter">
+          <option>All</option>
+          <option>Men's Clothing</option>
+          <option>Women's Clothing</option>
+          <option>Electronics</option>
+          <option>Jewelry</option>
+        </select>
+      </div>
+
+      <!-- Price -->
+      <div class="mb-6">
+        <h2 class="font-semibold mb-2">Price Range</h2>
+        <select class="border border-gray-300 rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-black" id="priceFilter">
+          <option>$0 - $50</option>
+          <option>$50 - $100</option>
+          <option>$100 - $200+</option>
+        </select>
+      </div>
+
+      <!-- Sort -->
+      <div>
+        <h2 class="font-semibold mb-2">Sort By</h2>
+        <select class="border border-gray-300 rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-black" id="sortFilter">
+          <option>None</option>
+          <option>Name A-Z</option>
+          <option>Name Z-A</option>
+          <option>Price Low-High</option>
+          <option>Price High-Low</option>
+        </select>
+      </div>
+
+    </div>
+
+
+    <!-- PRODUCTS SECTION -->
+    <div class="flex-1">
+
+      <h1 class="font-bold text-3xl mb-8">All Phones</h1>
+
+      <div id="Allproducts"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8">
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

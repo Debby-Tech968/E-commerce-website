@@ -1,0 +1,335 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <title>E-commerce Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  
+
+  <div>
+
+    <!-- Nav bar -->
+    <nav class="xl:flex hidden flex-row gap-15 items-center pl-10 sticky top-0 z-0 bg-[#FFFFFF] shadow-md">
+      <a href="/src/index.html"><img src="/src/Assest/New folder/Logo.png" alt="" class="m-10"></a>
+
+      <input type="text" placeholder="Search" class=" outline-0 rounded px-4 py-2 bg-gray-100 h-15 w-100">
+      <a href="" class="text-black hover:text-gray-500">Home</a>
+      <a href="/src/product.html" class="text-black hover:text-gray-500">Product</a>
+      <a href="/src/about.html" class="text-black hover:text-gray-500">About</a>
+      <a href="/src/contactus.html" class="text-black hover:text-gray-500">Contact</a>
+      <!-- <a href="">Blogs</a> -->
+
+      <div class="flex flex-row gap-5">
+        <img src="/src/Assest/New folder/32px/Cart.png" alt="" class="relative" id="carticon">
+        <!-- <span id="cartCount" class="absolute  bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span> -->
+
+        <img src="/src/Assest/New folder/32px/Favorites.png" alt="">
+        
+        
+        <img src="/src/Assest/New folder/32px/User.png" alt="" id="logout" class="cursor-pointer">
+      </div>
+    </nav>
+
+
+
+
+  <!-- NAV BAR FOR MOBILE SCREEN -->
+
+ <nav class="flex items-center justify-between md:flex xl:hidden sticky top-0 bg-[#FFFFFF] shadow-md px-4 py-3">
+    <a href="/src/index.html"><img src="/src/Assest/New folder/Logo.png" alt="Logo" class="m-4"></a>
+
+    <img src="/src/Assest/New folder/40px/Burger.png" alt="Menu" id="menuicon"class="w-8 h-8 cursor-pointer">
+
+    <div id="menutoggle"class="hidden absolute top-16 right-0 bg-black text-white text-[24px] flex-col gap-4 p-6 rounded-lg shadow-lg">
+      <h1 class="cursor-pointer hover:text-gray-400">Home</h1>
+      <a href="/src/product.html" class="cursor-pointer hover:text-gray-400">Product</a>
+      <a href="/src/contactus.html"><h1 class="cursor-pointer hover:text-gray-400">Contacts</h1></a>
+      <a href="/src/about.html"><h1 class="cursor-pointer hover:text-gray-400">About</h1></a>
+    </div>
+ </nav>
+
+
+
+    <div class="bg-[#211C24] w-full min-w-full xl:h-160 md:h-140 h-210 flex md:flex-row flex-col justify-around ">
+
+      <div class="flex flex-col  justify-center md:items-start items-center line-height-72 md:ml-5 xl:ml-0">
+        <h1 class="text-[#c9c3c3] text-[25px] font-semibold xl:mt-0 mt-10">Pro. Beyond.</h1>
+        
+        <div class="flex md:flex-row flex-col md:gap-7 gap-0 md:items-start items-center">
+          <h2 class="font-thin text-[#FFFFFF] xl:text-[96px] md:text-[40px] text-[60px]">Iphone 14</h2>
+          <h1 class="text-[#FFFFFF] font-semibold xl:text-[96px] md:text-[40px] text-[50px]">Pro</h1>
+        </div>
+      <p class="text-[#c9c3c3] xl:text-[18px] md:text-[25px] text-[20px] font-light text-center md:text-left md:mt-3 xl:mt-0">Created to change everything for<br class="md:hidden">better. for everyone</p>
+      <a href="/src/product.html" class="text-[#FFFFFF] text-[16px] font-medium border border-[#c9c3c3] w-48 h-14 rounded mt-7 text-center py-3 hover:bg-blue-950">Shop Now</a>
+      </div>
+
+      <div>
+        <img src="/src/Assest/New folder/Iphone Image.png" alt="">
+      </div>
+
+      <!-- <div class="xl:hidden">
+        <img src="/src/Assest/New folder/Iphone Image (1).png" alt="">
+      </div> -->
+    </div>
+
+
+
+    <div class="flex md:flex-row  flex-col">
+
+      <div>
+
+        <div class="md:flex md:flex-row hidden bg-[#FFFFFF]" >
+          <img src="/src/Assest/New folder/PlayStation.png" alt="">
+          
+
+          <div class="flex flex-col item-center justify-center">
+            <h1 class="xl:text-[40px] md:text-[25px] font-medium text-black">Play Station 5</h1>
+            <p class="text-[14px] text-[#909090]">Incredibly power CPUS, GPUS, and SSD with integrated o/l will redefine your play station experience</p>
+          </div>
+        </div>
+        
+
+        <div class="flex md:flex-row flex-col bg-[#c3c9c3]">
+          <div class="flex md:flex-row flex-col gap-7 h-160 md:h-60">
+            <img src="/src/Assest/New folder/hero__gnfk5g59t0qe_xlarge_2x 1.png" alt="" class="md:flex hidden">
+            <img src="/src/Assest/New folder/hero__gnfk5g59t0qe_xlarge_2x 1 (1).png" alt="" class="md:hidden mt-10">
+            
+            <div class="flex flex-col  item-center py-3 px-3 justify-center">
+              <h1 class="md:text-[29px] text-[40px] font-light text-[#000000] md:ml-0 ml-4 md:mt-0 mt-0">Apple Airpods <span>Max</span></h1>
+              <p class="md:text-[14px] text-[20px] text-[#909090]">Computational Audio listen, its powerful</p>
+            </div>
+          </div>
+
+
+          <div class="flex md:flex-row flex-col bg-[#211C24] md:gap-7 gap-0">
+            <img src="/src/Assest/New folder/image 36.png" alt="" class="md:flex  hidden">
+            <img src="/src/Assest/New folder/image 36 (1).png" alt="" class="md:hidden mt-10">
+            
+
+            <div class="flex flex-col  item-center justify-center py-3 px-1">
+              <h1 class="md:text-[29px] text-[40px] font-light text-[#D9D9D9] md:ml-0 ml-12">Apple Vision <span class="font-bold">Pro</span></h1>
+              <p class="md:text-[14px] text-[20px] text-[#909090] md:mb-0 mb-20 text-center md:text-left">An immersed way to experience entertainment</p>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="flex flex-col md:hidden bg-[#FFFFFF] h-150" >
+          <img src="/src/Assest/New folder/PlayStation.png" alt="" class="hidden">
+          <img src="/src/Assest/New folder/PlayStation (1).png" alt="" class="">
+          
+
+          <div class="flex flex-col item-center justify-center">
+            <h1 class="text-[45px] font-light text-black text-center">PlayStation <span class="font-bold">5</span></h1>
+            <p class="md:text-[14px] text-[20px] text-[#909090] md:mb-0 mb-20 text-center md:text-left">Incredibly power CPUS, GPUS, and SSD <br>  with integrated o/l will redefine your <br> play station experience</p>
+          </div>
+        </div>
+        
+      </div>
+
+
+      <div class="flex md:flex-row flex-col bg-gray-100 justify-between items-center">
+
+        <img src="/src/Assest/New folder/MacBook Pro 14 (1).png" alt="" class="block md:hidden">
+        <div class="md:ml-10">
+          <h1 class="md:text-[64px] text-[40px] md:font-thin font-medium md:text-[#909090] text-center text-black lin-height-none">Macbook <br class="hidden"><span class="text-black md:font-medium font-light text-64">Air</span></h1>
+          
+          <p class="md:text-[14px] text-[16px] font-medium text-[#909090] md:text-start text-center">The new 15' inches macbook air make room <br class="block md:hidden">for more of what you love with a specious <br class="block md:hidden">liquid retina display</p>
+          <a href="/src/product.html"class="text-black text-lg font-medium border border-gray-300 md:w-60 h-16 rounded mt-8 flex items-center justify-center hover:bg-blue-950 hover:text-white md:mb-0 mb-5 ">Shop Now</a>
+
+        </div>
+
+        <img src="/src/Assest/New folder/MacBook Pro 14.png" alt="" class="hidden md:block">
+        
+      </div>
+    </div>
+
+
+
+
+    <div>
+      <div class="flex flex-row justify-between items-center md:px-20 md:py- px-7 py-5">
+        <h1 class="text-[24px]">Browse by category</h1>
+        <!-- <img src="/src/Assest/New folder/Arrow`s.png" alt=""> -->
+      </div>
+
+      <div class="grid md:grid-cols-6 grid-cols-2 items-center md:px-20 px-8 md:gap-18 gap-4 justify-around">
+
+  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
+       data-category="electronics">
+    <h1 class="text-center mt-10">Phones</h1>
+  </div>
+
+  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
+       data-category="men's clothing">
+    <h1 class="text-center mt-10">Mens Cloth</h1>
+  </div>
+
+  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
+       data-category="women's clothing">
+    <h1 class="text-center mt-10">Women Cloth</h1>
+  </div>
+
+  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
+       data-category="jewelery">
+    <h1 class="text-center mt-10">Jewelry</h1>
+  </div>
+
+  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
+       data-category="bags">
+    <h1 class="text-center mt-10">Bags</h1>
+  </div>
+
+  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
+       data-category="electronics">
+    <h1 class="text-center mt-10">Electronics</h1>
+  </div>
+
+</div>
+    </div>
+
+
+
+
+    <div>
+      <h1 class="text-[38px] font-bold ml-20 inline-block border-b-2 mt-5">New Arrivals</h1>
+    </div>
+
+    <div id="productlist" class=" bg-gray-100  grid grid-cols-1 md:grid-cols-4 px-15 mt-7 shadow"></div>
+
+
+    <div id="productlist2"  class=" bg-gray-100  grid grid-cols-2 md:grid-cols-4 shadow" ></div>
+
+
+
+    <div class=" bg-gray-100">
+      <h1 class="md:text-[30px] text-[24px] font-bold ml-20 inline-block mt-5">Discount up to -50%</h1>
+      <div id="productlist3"  class=" grid grid-cols-1 md:grid-cols-4 px-15 shadow-md" ></div>
+    </div>
+    <!-- <div id="productlist3"  class=" bg-gray-100  grid grid-cols-1 md:grid-cols-3 px-15 shadow-md" ></div> -->
+
+    
+
+
+
+
+
+<div class="w-full h-64 bg-blue-950 flex flex-col items-center justify-center text-center px-4">
+  
+  <h1 class="text-white text-4xl font-light">
+    Big Summer <span class="font-bold">Sales</span>
+  </h1>
+
+  <p class="text-gray-300 mt-2">
+    Commodo fames vitae vitae leo mauris in. Eu consequat.
+  </p>
+
+  <a 
+    href="/src/product.html"
+    class="mt-8 w-60 h-16 flex items-center justify-center 
+           border border-gray-300 text-white text-lg font-medium 
+           rounded hover:bg-white hover:text-blue-950 
+           transition duration-300"
+  >
+    Shop Now
+  </a>
+
+</div>
+
+
+
+  <!-- Footer -->
+<footer class="bg-black text-gray-400">
+  <div class="max-w-7xl  px-6 grid grid-cols-1 md:grid-cols-3 gap-12 py-10">
+    
+    <!-- Left Section -->
+    <div>
+      <h2 class="text-white text-2xl font-semibold mb-6">cyber</h2>
+      <p class="text-sm leading-relaxed max-w-xs">
+        We are a residential interior design firm located in Portland. 
+        Our boutique-studio offers more than
+      </p>
+
+      <!-- Social Icons -->
+      <div class="flex gap-6 mt-8">
+        <!-- Twitter -->
+        <!-- <a href="#" class="hover:text-white transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.28 4.28 0 001.88-2.37 8.52 8.52 0 01-2.71 1.03 4.25 4.25 0 00-7.24 3.87A12.05 12.05 0 013 4.79a4.25 4.25 0 001.32 5.67 4.2 4.2 0 01-1.92-.53v.05a4.26 4.26 0 003.41 4.17 4.28 4.28 0 01-1.91.07 4.26 4.26 0 003.97 2.95A8.52 8.52 0 012 19.54 12.02 12.02 0 008.29 21c7.55 0 11.68-6.26 11.68-11.68 0-.18 0-.35-.01-.53A8.3 8.3 0 0022.46 6z"/>
+          </svg>
+        </a> -->
+
+        <!-- Facebook -->
+        <!-- <a href="#" class="hover:text-white transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 10-11.63 9.87v-6.99H7.9V12h2.47V9.8c0-2.43 1.45-3.77 3.68-3.77 1.07 0 2.18.19 2.18.19v2.4h-1.23c-1.21 0-1.59.75-1.59 1.52V12h2.7l-.43 2.88h-2.27v6.99A10 10 0 0022 12z"/>
+          </svg>
+        </a> -->
+
+        <!-- TikTok -->
+        <!-- <a href="#" class="hover:text-white transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.75 2h3a5.5 5.5 0 005.5 5.5v3a8.5 8.5 0 01-5.5-2v6.75a6.25 6.25 0 11-6.25-6.25h.75v3h-.75a3.25 3.25 0 103.25 3.25V2z"/>
+          </svg>
+        </a> -->
+
+        <!-- Instagram -->
+        <!-- <a href="#" class="hover:text-white transition">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z"/>
+          </svg>
+        </a> -->
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <h3 class="text-white font-semibold mb-6">Services</h3>
+      <ul class="space-y-4 text-sm">
+        <li><a href="#" class="hover:text-white transition">Bonus program</a></li>
+        <li><a href="#" class="hover:text-white transition">Gift cards</a></li>
+        <li><a href="#" class="hover:text-white transition">Credit and payment</a></li>
+        <li><a href="#" class="hover:text-white transition">Service contracts</a></li>
+        <li><a href="#" class="hover:text-white transition">Non-cash account</a></li>
+        <li><a href="#" class="hover:text-white transition">Payment</a></li>
+      </ul>
+    </div>
+
+    <!-- Assistance -->
+    <div>
+      <h3 class="text-white font-semibold mb-6">Assistance to the buyer</h3>
+      <ul class="space-y-4 text-sm">
+        <li><a href="#" class="hover:text-white transition">Find an order</a></li>
+        <li><a href="#" class="hover:text-white transition">Terms of delivery</a></li>
+        <li><a href="#" class="hover:text-white transition">Exchange and return of goods</a></li>
+        <li><a href="#" class="hover:text-white transition">Guarantee</a></li>
+        <li><a href="#" class="hover:text-white transition">Frequently asked questions</a></li>
+        <li><a href="#" class="hover:text-white transition">Terms of use of the site</a></li>
+      </ul>
+    </div>
+
+  </div>
+  </footer>
+ </div>
+
+
+
+
+
+
+
+
+
+  <script src="cyber.js"></script>
+
+</body>
+</html>
