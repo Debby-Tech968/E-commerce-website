@@ -17,24 +17,36 @@
   <div>
 
     <!-- Nav bar -->
-    <nav class="xl:flex hidden flex-row gap-15 items-center pl-10 sticky top-0 z-0 bg-[#FFFFFF] shadow-md">
-      <a href="/src/index.html"><img src="/src/Assest/New folder/Logo.png" alt="" class="m-10"></a>
+    <nav class="hidden xl:flex items-center justify-between gap-6 px-8 2xl:px-12 sticky top-0 z-30 bg-white/90 backdrop-blur shadow-sm h-20">
+      <a href="/src/cyber.html" class="shrink-0">
+        <img src="/src/Assest/New folder/Logo.png" alt="Cyber" class="h-10 w-auto">
+      </a>
 
-      <input type="text" placeholder="Search" class=" outline-0 rounded px-4 py-2 bg-gray-100 h-15 w-100">
-      <a href="" class="text-black hover:text-gray-500">Home</a>
-      <a href="/src/product.html" class="text-black hover:text-gray-500">Product</a>
-      <a href="/src/about.html" class="text-black hover:text-gray-500">About</a>
-      <a href="/src/contactus.html" class="text-black hover:text-gray-500">Contact</a>
-      <!-- <a href="">Blogs</a> -->
+      <form id="navSearchForm" class="flex-1 max-w-md" role="search">
+        <input
+          type="search"
+          id="navSearch"
+          placeholder="Search products..."
+          aria-label="Search products"
+          class="w-full outline-none rounded-xl px-4 py-2.5 bg-gray-100 text-sm focus:ring-2 focus:ring-blue-900/30 transition">
+      </form>
 
-      <div class="flex flex-row gap-5">
-        <img src="/src/Assest/New folder/32px/Cart.png" alt="" class="relative" id="carticon">
-        <!-- <span id="cartCount" class="absolute  bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span> -->
+      <div class="flex items-center gap-7 text-sm font-medium shrink-0">
+        <a href="/src/cyber.html" class="text-blue-900">Home</a>
+        <a href="/src/product.html" class="text-gray-700 hover:text-blue-900 transition">Product</a>
+        <a href="/src/about.html" class="text-gray-700 hover:text-blue-900 transition">About</a>
+        <a href="/src/contactus.html" class="text-gray-700 hover:text-blue-900 transition">Contact</a>
+      </div>
 
-        <img src="/src/Assest/New folder/32px/Favorites.png" alt="">
-        
-        
-        <img src="/src/Assest/New folder/32px/User.png" alt="" id="logout" class="cursor-pointer">
+      <div class="flex items-center gap-5 shrink-0">
+        <div class="relative" data-cart-open>
+          <img src="/src/Assest/New folder/32px/Cart.png" alt="Cart" class="w-6 cursor-pointer">
+          <span data-cart-count class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-semibold w-5 h-5 rounded-full items-center justify-center">0</span>
+        </div>
+
+        <img src="/src/Assest/New folder/32px/Favorites.png" alt="Favorites" class="w-6 cursor-pointer">
+
+        <img src="/src/Assest/New folder/32px/User.png" alt="Log out" title="Log out" id="logout" class="w-6 cursor-pointer">
       </div>
     </nav>
 
@@ -43,179 +55,194 @@
 
   <!-- NAV BAR FOR MOBILE SCREEN -->
 
- <nav class="flex items-center justify-between md:flex xl:hidden sticky top-0 bg-[#FFFFFF] shadow-md px-4 py-3">
-    <a href="/src/index.html"><img src="/src/Assest/New folder/Logo.png" alt="Logo" class="m-4"></a>
+ <nav class="xl:hidden sticky top-0 z-40 bg-white/95 backdrop-blur shadow-sm">
+    <div class="flex items-center justify-between px-4 py-3">
 
-    <img src="/src/Assest/New folder/40px/Burger.png" alt="Menu" id="menuicon"class="w-8 h-8 cursor-pointer">
+      <a href="/src/cyber.html" class="shrink-0">
+        <img src="/src/Assest/New folder/Logo.png" alt="Cyber" class="h-9 w-auto">
+      </a>
 
-    <div id="menutoggle"class="hidden absolute top-16 right-0 bg-black text-white text-[24px] flex-col gap-4 p-6 rounded-lg shadow-lg">
-      <h1 class="cursor-pointer hover:text-gray-400">Home</h1>
-      <a href="/src/product.html" class="cursor-pointer hover:text-gray-400">Product</a>
-      <a href="/src/contactus.html"><h1 class="cursor-pointer hover:text-gray-400">Contacts</h1></a>
-      <a href="/src/about.html"><h1 class="cursor-pointer hover:text-gray-400">About</h1></a>
+      <div class="flex items-center gap-5">
+
+        <div class="relative" data-cart-open>
+          <img src="/src/Assest/New folder/32px/Cart.png" alt="Cart" class="w-6 cursor-pointer">
+          <span data-cart-count class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-semibold w-5 h-5 rounded-full items-center justify-center">0</span>
+        </div>
+
+        <button
+          type="button"
+          id="menuicon"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          class="flex flex-col justify-center gap-[5px] w-7 h-7 cursor-pointer">
+          <span class="block h-[3px] w-full bg-gray-800 rounded"></span>
+          <span class="block h-[3px] w-full bg-gray-800 rounded"></span>
+          <span class="block h-[3px] w-full bg-gray-800 rounded"></span>
+        </button>
+
+      </div>
+    </div>
+
+    <div
+      id="menutoggle"
+      class="hidden absolute top-full right-4 mt-2 bg-gray-900 text-white text-base flex-col gap-1 p-3 rounded-xl shadow-xl min-w-[210px]">
+      <a href="/src/cyber.html" class="px-4 py-2.5 rounded-lg hover:bg-white/10 transition">Home</a>
+      <a href="/src/product.html" class="px-4 py-2.5 rounded-lg hover:bg-white/10 transition">Products</a>
+      <a href="/src/about.html" class="px-4 py-2.5 rounded-lg hover:bg-white/10 transition">About</a>
+      <a href="/src/contactus.html" class="px-4 py-2.5 rounded-lg hover:bg-white/10 transition">Contact</a>
+      <a href="/src/index.html" class="px-4 py-2.5 rounded-lg hover:bg-white/10 transition text-red-300">Log out</a>
     </div>
  </nav>
 
 
 
-    <div class="bg-[#211C24] w-full min-w-full xl:h-160 md:h-140 h-210 flex md:flex-row flex-col justify-around ">
+    <div class="bg-[#211C24] w-full flex flex-col md:flex-row items-center justify-between gap-8 md:gap-6 px-6 md:px-10 xl:px-16 py-12 md:py-16">
 
-      <div class="flex flex-col  justify-center md:items-start items-center line-height-72 md:ml-5 xl:ml-0">
-        <h1 class="text-[#c9c3c3] text-[25px] font-semibold xl:mt-0 mt-10">Pro. Beyond.</h1>
-        
-        <div class="flex md:flex-row flex-col md:gap-7 gap-0 md:items-start items-center">
-          <h2 class="font-thin text-[#FFFFFF] xl:text-[96px] md:text-[40px] text-[60px]">Iphone 14</h2>
-          <h1 class="text-[#FFFFFF] font-semibold xl:text-[96px] md:text-[40px] text-[50px]">Pro</h1>
+      <div class="flex flex-col justify-center items-center md:items-start text-center md:text-left px-6 md:px-0">
+        <h1 class="text-[#c9c3c3] text-lg sm:text-xl font-semibold">Pro. Beyond.</h1>
+
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-4 mt-2">
+          <h2 class="font-thin text-white text-[42px] sm:text-[56px] lg:text-[72px] xl:text-[88px] leading-none">Iphone 14</h2>
+          <h1 class="text-white font-semibold text-[42px] sm:text-[56px] lg:text-[72px] xl:text-[88px] leading-none">Pro</h1>
         </div>
-      <p class="text-[#c9c3c3] xl:text-[18px] md:text-[25px] text-[20px] font-light text-center md:text-left md:mt-3 xl:mt-0">Created to change everything for<br class="md:hidden">better. for everyone</p>
-      <a href="/src/product.html" class="text-[#FFFFFF] text-[16px] font-medium border border-[#c9c3c3] w-48 h-14 rounded mt-7 text-center py-3 hover:bg-blue-950">Shop Now</a>
+
+        <p class="text-[#c9c3c3] text-base sm:text-lg xl:text-xl font-light mt-4 max-w-md">
+          Created to change everything for better. For everyone.
+        </p>
+
+        <a href="/src/product.html"
+           class="text-white text-base font-medium border border-[#c9c3c3] w-48 h-14 rounded-lg mt-7 inline-flex items-center justify-center hover:bg-blue-950 hover:border-blue-950 transition">
+          Shop Now
+        </a>
       </div>
 
-      <div>
-        <img src="/src/Assest/New folder/Iphone Image.png" alt="">
-      </div>
-
-      <!-- <div class="xl:hidden">
-        <img src="/src/Assest/New folder/Iphone Image (1).png" alt="">
-      </div> -->
-    </div>
-
-
-
-    <div class="flex md:flex-row  flex-col">
-
-      <div>
-
-        <div class="md:flex md:flex-row hidden bg-[#FFFFFF]" >
-          <img src="/src/Assest/New folder/PlayStation.png" alt="">
-          
-
-          <div class="flex flex-col item-center justify-center">
-            <h1 class="xl:text-[40px] md:text-[25px] font-medium text-black">Play Station 5</h1>
-            <p class="text-[14px] text-[#909090]">Incredibly power CPUS, GPUS, and SSD with integrated o/l will redefine your play station experience</p>
-          </div>
-        </div>
-        
-
-        <div class="flex md:flex-row flex-col bg-[#c3c9c3]">
-          <div class="flex md:flex-row flex-col gap-7 h-160 md:h-60">
-            <img src="/src/Assest/New folder/hero__gnfk5g59t0qe_xlarge_2x 1.png" alt="" class="md:flex hidden">
-            <img src="/src/Assest/New folder/hero__gnfk5g59t0qe_xlarge_2x 1 (1).png" alt="" class="md:hidden mt-10">
-            
-            <div class="flex flex-col  item-center py-3 px-3 justify-center">
-              <h1 class="md:text-[29px] text-[40px] font-light text-[#000000] md:ml-0 ml-4 md:mt-0 mt-0">Apple Airpods <span>Max</span></h1>
-              <p class="md:text-[14px] text-[20px] text-[#909090]">Computational Audio listen, its powerful</p>
-            </div>
-          </div>
-
-
-          <div class="flex md:flex-row flex-col bg-[#211C24] md:gap-7 gap-0">
-            <img src="/src/Assest/New folder/image 36.png" alt="" class="md:flex  hidden">
-            <img src="/src/Assest/New folder/image 36 (1).png" alt="" class="md:hidden mt-10">
-            
-
-            <div class="flex flex-col  item-center justify-center py-3 px-1">
-              <h1 class="md:text-[29px] text-[40px] font-light text-[#D9D9D9] md:ml-0 ml-12">Apple Vision <span class="font-bold">Pro</span></h1>
-              <p class="md:text-[14px] text-[20px] text-[#909090] md:mb-0 mb-20 text-center md:text-left">An immersed way to experience entertainment</p>
-            </div>
-          </div>
-        </div>
-
-
-
-        <div class="flex flex-col md:hidden bg-[#FFFFFF] h-150" >
-          <img src="/src/Assest/New folder/PlayStation.png" alt="" class="hidden">
-          <img src="/src/Assest/New folder/PlayStation (1).png" alt="" class="">
-          
-
-          <div class="flex flex-col item-center justify-center">
-            <h1 class="text-[45px] font-light text-black text-center">PlayStation <span class="font-bold">5</span></h1>
-            <p class="md:text-[14px] text-[20px] text-[#909090] md:mb-0 mb-20 text-center md:text-left">Incredibly power CPUS, GPUS, and SSD <br>  with integrated o/l will redefine your <br> play station experience</p>
-          </div>
-        </div>
-        
-      </div>
-
-
-      <div class="flex md:flex-row flex-col bg-gray-100 justify-between items-center">
-
-        <img src="/src/Assest/New folder/MacBook Pro 14 (1).png" alt="" class="block md:hidden">
-        <div class="md:ml-10">
-          <h1 class="md:text-[64px] text-[40px] md:font-thin font-medium md:text-[#909090] text-center text-black lin-height-none">Macbook <br class="hidden"><span class="text-black md:font-medium font-light text-64">Air</span></h1>
-          
-          <p class="md:text-[14px] text-[16px] font-medium text-[#909090] md:text-start text-center">The new 15' inches macbook air make room <br class="block md:hidden">for more of what you love with a specious <br class="block md:hidden">liquid retina display</p>
-          <a href="/src/product.html"class="text-black text-lg font-medium border border-gray-300 md:w-60 h-16 rounded mt-8 flex items-center justify-center hover:bg-blue-950 hover:text-white md:mb-0 mb-5 ">Shop Now</a>
-
-        </div>
-
-        <img src="/src/Assest/New folder/MacBook Pro 14.png" alt="" class="hidden md:block">
-        
+      <div class="flex items-center justify-center px-6 pb-10 md:pb-0">
+        <img src="/src/Assest/New folder/Iphone Image.png" alt="Iphone 14 Pro" class="max-h-[220px] sm:max-h-[300px] lg:max-h-[380px] xl:max-h-[440px] w-auto max-w-full object-contain">
       </div>
     </div>
 
 
 
+    <!-- Promo highlights -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 px-4 sm:px-6 md:px-10 xl:px-16 py-10 md:py-14">
 
-    <div>
-      <div class="flex flex-row justify-between items-center md:px-20 md:py- px-7 py-5">
-        <h1 class="text-[24px]">Browse by category</h1>
-        <!-- <img src="/src/Assest/New folder/Arrow`s.png" alt=""> -->
+      <!-- PlayStation 5 -->
+      <div class="md:col-span-2 bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col sm:flex-row items-center gap-5 sm:gap-8 p-6 md:p-8">
+        <img src="/src/Assest/New folder/PlayStation.png" alt="PlayStation 5" class="w-40 sm:w-56 md:w-64 max-w-full object-contain shrink-0">
+        <div class="text-center sm:text-left">
+          <h1 class="text-2xl lg:text-4xl font-semibold text-gray-900">Play Station 5</h1>
+          <p class="text-sm md:text-base text-gray-500 mt-2 max-w-md mx-auto sm:mx-0">
+            Incredibly powerful CPUs, GPUs and SSD with integrated I/O will redefine your PlayStation experience.
+          </p>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-6 grid-cols-2 items-center md:px-20 px-8 md:gap-18 gap-4 justify-around">
+      <!-- AirPods Max -->
+      <div class="bg-[#c3c9c3] rounded-2xl overflow-hidden flex flex-col sm:flex-row items-center gap-5 p-6 md:p-8">
+        <img src="/src/Assest/New folder/hero__gnfk5g59t0qe_xlarge_2x 1.png" alt="Apple AirPods Max" class="w-40 sm:w-48 md:w-56 max-w-full object-contain shrink-0">
+        <div class="text-center sm:text-left">
+          <h1 class="text-xl lg:text-2xl font-light text-gray-900">Apple Airpods <span class="font-semibold">Max</span></h1>
+          <p class="text-sm text-gray-600 mt-2">Computational Audio &mdash; listen, it's powerful.</p>
+        </div>
+      </div>
 
-  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
-       data-category="electronics">
-    <h1 class="text-center mt-10">Phones</h1>
-  </div>
+      <!-- Vision Pro -->
+      <div class="bg-[#211C24] rounded-2xl overflow-hidden flex flex-col sm:flex-row items-center gap-5 p-6 md:p-8">
+        <img src="/src/Assest/New folder/image 36.png" alt="Apple Vision Pro" class="w-40 sm:w-48 md:w-56 max-w-full object-contain shrink-0">
+        <div class="text-center sm:text-left">
+          <h1 class="text-xl lg:text-2xl font-light text-[#D9D9D9]">Apple Vision <span class="font-bold">Pro</span></h1>
+          <p class="text-sm text-[#909090] mt-2">An immersive way to experience entertainment.</p>
+        </div>
+      </div>
 
-  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
-       data-category="men's clothing">
-    <h1 class="text-center mt-10">Mens Cloth</h1>
-  </div>
+      <!-- MacBook Air -->
+      <div class="md:col-span-2 bg-gray-100 rounded-2xl overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6 p-6 md:p-10">
+        <div class="text-center sm:text-left order-2 sm:order-1">
+          <h1 class="text-3xl md:text-5xl font-thin text-gray-400">Macbook <span class="text-gray-900 font-medium">Air</span></h1>
+          <p class="text-sm md:text-base text-gray-500 mt-3 max-w-md mx-auto sm:mx-0">
+            The new 15-inch MacBook Air makes room for more of what you love with a spacious Liquid Retina display.
+          </p>
+          <a href="/src/product.html"
+             class="inline-flex items-center justify-center text-gray-900 text-base font-medium border border-gray-300 h-14 px-8 rounded-lg mt-6 hover:bg-blue-950 hover:text-white hover:border-blue-950 transition">
+            Shop Now
+          </a>
+        </div>
+        <img src="/src/Assest/New folder/MacBook Pro 14.png" alt="MacBook Air" class="w-56 md:w-72 max-w-full object-contain order-1 sm:order-2 shrink-0">
+      </div>
 
-  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
-       data-category="women's clothing">
-    <h1 class="text-center mt-10">Women Cloth</h1>
-  </div>
-
-  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
-       data-category="jewelery">
-    <h1 class="text-center mt-10">Jewelry</h1>
-  </div>
-
-  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
-       data-category="bags">
-    <h1 class="text-center mt-10">Bags</h1>
-  </div>
-
-  <div class="bg-gray-100 rounded md:w-40 md:h-35 w-40 h-35 px-4 py-2 hover:bg-gray-200 cursor-pointer category"
-       data-category="electronics">
-    <h1 class="text-center mt-10">Electronics</h1>
-  </div>
-
-</div>
-    </div>
-
-
-
-
-    <div>
-      <h1 class="text-[38px] font-bold ml-20 inline-block border-b-2 mt-5">New Arrivals</h1>
-    </div>
-
-    <div id="productlist" class=" bg-gray-100  grid grid-cols-1 md:grid-cols-4 px-15 mt-7 shadow"></div>
-
-
-    <div id="productlist2"  class=" bg-gray-100  grid grid-cols-2 md:grid-cols-4 shadow" ></div>
+    </section>
 
 
 
-    <div class=" bg-gray-100">
-      <h1 class="md:text-[30px] text-[24px] font-bold ml-20 inline-block mt-5">Discount up to -50%</h1>
-      <div id="productlist3"  class=" grid grid-cols-1 md:grid-cols-4 px-15 shadow-md" ></div>
-    </div>
-    <!-- <div id="productlist3"  class=" bg-gray-100  grid grid-cols-1 md:grid-cols-3 px-15 shadow-md" ></div> -->
+
+    <!-- Browse by category -->
+    <section class="px-4 sm:px-6 md:px-10 xl:px-16 pt-10 md:pt-14">
+      <h2 class="text-xl md:text-2xl font-semibold text-gray-900 mb-5">Browse by category</h2>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+
+        <button type="button" data-category="electronics"
+                class="category group bg-white border border-gray-200 rounded-2xl px-4 py-6 min-h-[92px] flex items-center justify-center text-center hover:border-blue-900 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer">
+          <span class="text-sm md:text-base font-medium text-gray-800 group-hover:text-blue-900 transition">Phones</span>
+        </button>
+
+        <button type="button" data-category="men's clothing"
+                class="category group bg-white border border-gray-200 rounded-2xl px-4 py-6 min-h-[92px] flex items-center justify-center text-center hover:border-blue-900 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer">
+          <span class="text-sm md:text-base font-medium text-gray-800 group-hover:text-blue-900 transition">Mens Cloth</span>
+        </button>
+
+        <button type="button" data-category="women's clothing"
+                class="category group bg-white border border-gray-200 rounded-2xl px-4 py-6 min-h-[92px] flex items-center justify-center text-center hover:border-blue-900 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer">
+          <span class="text-sm md:text-base font-medium text-gray-800 group-hover:text-blue-900 transition">Women Cloth</span>
+        </button>
+
+        <button type="button" data-category="jewelery"
+                class="category group bg-white border border-gray-200 rounded-2xl px-4 py-6 min-h-[92px] flex items-center justify-center text-center hover:border-blue-900 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer">
+          <span class="text-sm md:text-base font-medium text-gray-800 group-hover:text-blue-900 transition">Jewelry</span>
+        </button>
+
+        <button type="button" data-category="bags"
+                class="category group bg-white border border-gray-200 rounded-2xl px-4 py-6 min-h-[92px] flex items-center justify-center text-center hover:border-blue-900 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer">
+          <span class="text-sm md:text-base font-medium text-gray-800 group-hover:text-blue-900 transition">Bags</span>
+        </button>
+
+        <button type="button" data-category="electronics"
+                class="category group bg-white border border-gray-200 rounded-2xl px-4 py-6 min-h-[92px] flex items-center justify-center text-center hover:border-blue-900 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer">
+          <span class="text-sm md:text-base font-medium text-gray-800 group-hover:text-blue-900 transition">Electronics</span>
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- New arrivals -->
+    <section class="px-4 sm:px-6 md:px-10 xl:px-16 pt-12 md:pt-16">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 relative pb-2">
+          New Arrivals
+          <span class="absolute left-0 bottom-0 h-1 w-12 bg-blue-900 rounded-full"></span>
+        </h2>
+        <a href="/src/product.html" class="hidden sm:inline text-sm font-medium text-gray-600 hover:text-blue-900 transition">View all &rarr;</a>
+      </div>
+
+      <div id="productlist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <div id="productlist2" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5"></div>
+    </section>
+
+
+    <!-- Discounts -->
+    <section class="px-4 sm:px-6 md:px-10 xl:px-16 pt-12 md:pt-16">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 relative pb-2">
+          Discount up to -50%
+          <span class="absolute left-0 bottom-0 h-1 w-12 bg-red-500 rounded-full"></span>
+        </h2>
+        <a href="/src/product.html" class="hidden sm:inline text-sm font-medium text-gray-600 hover:text-blue-900 transition">View all &rarr;</a>
+      </div>
+
+      <div id="productlist3" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
 
     
 
@@ -223,40 +250,39 @@
 
 
 
-<div class="w-full h-64 bg-blue-950 flex flex-col items-center justify-center text-center px-4">
-  
-  <h1 class="text-white text-4xl font-light">
+<section class="w-full bg-blue-950 flex flex-col items-center justify-center text-center px-4 py-16 mt-12 md:mt-16">
+
+  <h1 class="text-white text-3xl sm:text-4xl font-light">
     Big Summer <span class="font-bold">Sales</span>
   </h1>
 
-  <p class="text-gray-300 mt-2">
+  <p class="text-gray-300 mt-2 text-sm sm:text-base">
     Commodo fames vitae vitae leo mauris in. Eu consequat.
   </p>
 
-  <a 
+  <a
     href="/src/product.html"
-    class="mt-8 w-60 h-16 flex items-center justify-center 
-           border border-gray-300 text-white text-lg font-medium 
-           rounded hover:bg-white hover:text-blue-950 
+    class="mt-8 w-60 h-16 flex items-center justify-center
+           border border-gray-300 text-white text-lg font-medium
+           rounded-lg hover:bg-white hover:text-blue-950
            transition duration-300"
   >
     Shop Now
   </a>
 
-</div>
+</section>
 
 
 
   <!-- Footer -->
 <footer class="bg-black text-gray-400">
-  <div class="max-w-7xl  px-6 grid grid-cols-1 md:grid-cols-3 gap-12 py-10">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12 py-12">
     
     <!-- Left Section -->
     <div>
       <h2 class="text-white text-2xl font-semibold mb-6">cyber</h2>
       <p class="text-sm leading-relaxed max-w-xs">
-        We are a residential interior design firm located in Portland. 
-        Our boutique-studio offers more than
+        Everyday tech, clothing and accessories — curated and delivered to your door.
       </p>
 
       <!-- Social Icons -->
@@ -330,7 +356,21 @@
 
 
   <script src="api.js"></script>
+  <script src="cart.js"></script>
   <script src="cyber.js"></script>
+
+  <script>
+    // Wire the navbar search box to the catalogue page.
+    const navSearchForm = document.getElementById("navSearchForm");
+    if (navSearchForm) {
+      navSearchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const term = document.getElementById("navSearch").value.trim();
+        window.location.href =
+          "/src/product.html" + (term ? "?search=" + encodeURIComponent(term) : "");
+      });
+    }
+  </script>
 
 </body>
 </html>

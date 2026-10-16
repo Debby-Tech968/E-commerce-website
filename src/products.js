@@ -2,215 +2,198 @@
 // STATE
 // ===============================
 let allProducts = [];
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
+let lastRendered = [];
 let Allproducts;
 let categoryFilter;
 let priceFilter;
 let sortFilter;
 let searchInput;
-let cartIcons; // both desktop & mobile icons
-let cartCounts; // both desktop & mobile badges
-let cartModal;
+let resultsCount;
+
+// ===============================
+// HELPERS
+// ===============================
+function truncate(text, maxLength) {
+  const value = String(text == null ? "" : text);
+  return value.length > maxLength ? value.slice(0, maxLength) + "..." : value;
+}
+
+function escapeHtml(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// ===============================
+// PRODUCT CARD
+// ===============================
+function productCard(product) {
+  const inCart = Cart.has(product.id);
+  const quantity = inCart
+    ? Cart.items.find((item) => String(item.id) === String(product.id)).quantity
+    : 0;
+
+  return `
+    <article class="fade-in-up group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+      <a href="/src/description.html?id=${product.id}" class="relative block bg-gray-50 h-44 sm:h-52 p-6">
+        <img
+          src="${product.image}"
+          alt="${escapeHtml(truncate(product.title, 60))}"
+          loading="lazy"
+          class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105">
+      </a>
+
+      <div class="p-4 flex flex-col flex-1">
+        <p class="text-[11px] uppercase tracking-wider text-blue-900/60 font-semibold mb-1 truncate">
+          ${escapeHtml(product.category || "")}
+        </p>
+
+        <h2 class="text-sm font-semibold text-gray-800 leading-snug line-clamp-2 min-h-[2.5rem]">
+          ${escapeHtml(product.title)}
+        </h2>
+
+        <p class="text-gray-500 text-xs mt-1 mb-3 line-clamp-2">
+          ${escapeHtml(truncate(product.description, 70))}
+        </p>
+
+        <div class="mt-auto">
+          <span class="text-lg font-bold text-gray-900">$${Number(product.price).toFixed(2)}</span>
+        </div>
+
+        ${
+          inCart
+            ? `<p class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-green-700">
+                 <span aria-hidden="true">&#10003;</span> ${quantity} in cart
+               </p>`
+            : ""
+        }
+
+        <button
+          type="button"
+          data-add-to-cart="${product.id}"
+          class="mt-3 w-full inline-flex items-center justify-center gap-1.5 bg-blue-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-blue-800 active:scale-[0.98] transition">
+          ${inCart ? "Add another" : "Add to Cart"}
+        </button>
+
+        <a
+          href="/src/description.html?id=${product.id}"
+          class="mt-2 text-center text-xs font-medium text-gray-500 hover:text-blue-900 transition">
+          View details
+        </a>
+      </div>
+    </article>
+  `;
+}
+
+function skeletonCard() {
+  return `
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div class="skeleton h-44 sm:h-52"></div>
+      <div class="p-4 space-y-2">
+        <div class="skeleton h-3 w-1/3 rounded"></div>
+        <div class="skeleton h-4 w-full rounded"></div>
+        <div class="skeleton h-4 w-2/3 rounded"></div>
+        <div class="skeleton h-10 w-full rounded-xl mt-4"></div>
+      </div>
+    </div>
+  `;
+}
+
+function skeletonGrid(count) {
+  return Array.from({ length: count }, skeletonCard).join("");
+}
+
+function emptyState() {
+  return `
+    <div class="col-span-full bg-white border border-gray-100 rounded-2xl px-6 py-16 text-center">
+      <div class="w-14 h-14 mx-auto rounded-full bg-gray-100 flex items-center justify-center mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+      </div>
+      <p class="font-semibold text-gray-800">No products match your filters</p>
+      <p class="text-sm text-gray-500 mt-1 mb-5">Try a different category, price range or search term.</p>
+      <button type="button" data-clear-filters
+              class="inline-flex items-center justify-center bg-blue-900 text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-blue-800 transition">
+        Clear filters
+      </button>
+    </div>
+  `;
+}
+
+// ===============================
+// RENDER
+// ===============================
+function renderProducts(products) {
+  if (!Allproducts) return;
+
+  lastRendered = products || [];
+
+  if (!products || products.length === 0) {
+    Allproducts.innerHTML = emptyState();
+    updateResultsCount(0);
+    return;
+  }
+
+  Allproducts.innerHTML = products.map(productCard).join("");
+  updateResultsCount(products.length);
+}
+
+// Re-render the currently displayed products (used when the cart
+// changes so the "in cart" labels stay accurate) without refetching.
+function renderProductsFromState() {
+  if (Allproducts) {
+    Allproducts.innerHTML = lastRendered.map(productCard).join("");
+  }
+}
+
+function updateResultsCount(shown) {
+  const label =
+    shown === 1 ? `Showing 1${allProducts.length ? ` of ${allProducts.length}` : ""} product`
+                : `Showing ${shown}${allProducts.length ? ` of ${allProducts.length}` : ""} products`;
+
+  if (resultsCount) resultsCount.textContent = label;
+
+  const mobileCount = document.getElementById("resultsCountMobile");
+  if (mobileCount) mobileCount.textContent = `${shown} shown`;
+}
 
 // ===============================
 // FETCH PRODUCTS
 // ===============================
 async function getAllProducts() {
+  if (Allproducts) Allproducts.innerHTML = skeletonGrid(6);
+
   try {
     // One cached request, shared by every page via api.js.
     allProducts = await api.getProducts();
-    updateCartCount();
-    renderCart();
-    applyFilters(); // render using the current filter values
+
+    // Allow ?search=term links (e.g. the navbar search box).
+    const params = new URLSearchParams(window.location.search);
+    const initialSearch = params.get("search");
+    if (initialSearch && searchInput) searchInput.value = initialSearch;
+
+    await applyFilters();
   } catch (error) {
     console.error("Error fetching products:", error.message);
 
     if (Allproducts) {
       Allproducts.innerHTML = `
-        <p class="col-span-full text-center text-red-600 text-lg mt-10">
-          ${error.message}
-        </p>
-      `;
-    }
-  }
-}
-
-// ===============================
-// RENDER PRODUCTS (Disable button if already in cart)
-// ===============================
-function renderProducts(products) {
-  const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
-
-  Allproducts.innerHTML = products
-    .map((product) => {
-      const inCart = savedCart.find((item) => item.id === product.id);
-      return `
-        <div class="bg-white shadow rounded p-4 flex flex-col gap-2">
-          <img src="${product.image}" class="w-32 h-32 object-contain mx-auto">
-          <h2 class="text-gray-500 text-sm line-clamp-2">${product.title}</h2>
-          <p class="font-bold text-blue-800">$${product.price}</p>
-          <button 
-            class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 transition
-              ${inCart ? "opacity-50 cursor-not-allowed" : ""}"
-            onclick="addToCart(${product.id}, this)"
-            ${inCart ? "disabled" : ""}>
-            ${inCart ? "Added to Cart ✅" : "Add to Cart"}
+        <div class="col-span-full bg-red-50 border border-red-100 rounded-2xl px-6 py-12 text-center">
+          <p class="text-sm font-medium text-red-600">${escapeHtml(error.message)}</p>
+          <button type="button" onclick="location.reload()"
+                  class="mt-4 inline-flex items-center justify-center bg-blue-900 text-white text-sm font-medium px-5 py-2.5 rounded-xl hover:bg-blue-800 transition">
+            Try again
           </button>
         </div>
       `;
-    })
-    .join("");
-}
-
-// ===============================
-// ADD TO CART (Disable button after adding)
-// ===============================
-function addToCart(id, btn) {
-  const product = allProducts.find((p) => p.id === id);
-
-  const existingIndex = cart.findIndex((item) => item.id === id);
-  if (existingIndex >= 0) {
-    // Should not happen because button is disabled, but safeguard
-    return;
-  } else {
-    cart.push({ ...product, quantity: 1 });
+    }
   }
-
-  localStorage.setItem("cart", JSON.stringify(cart));
-
-  // Disable the button after adding
-  if (btn) {
-    btn.textContent = "Added to Cart ✅";
-    btn.disabled = true;
-    btn.classList.add("opacity-50", "cursor-not-allowed");
-  }
-
-  updateCartCount();
-  renderCart();
-}
-
-// ===============================
-// CART FUNCTIONS
-// ===============================
-function removeFromCart(id) {
-  cart = cart.filter((item) => item.id !== id);
-  localStorage.setItem("cart", JSON.stringify(cart));
-  updateCartCount();
-  renderCart();
-  renderProducts(allProducts); // Re-render buttons
-}
-
-function updateQuantity(id, change) {
-  const item = cart.find((p) => p.id === id);
-  if (!item) return;
-
-  item.quantity += change;
-
-  if (item.quantity <= 0) {
-    removeFromCart(id);
-  } else {
-    localStorage.setItem("cart", JSON.stringify(cart));
-    updateCartCount();
-    renderCart();
-  }
-}
-
-// ===============================
-// UPDATE CART COUNT (Desktop + Mobile)
-// ===============================
-function updateCartCount() {
-  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
-  cartCounts.forEach((badge) => {
-    badge.textContent = totalItems;
-  });
-}
-
-// ===============================
-// RENDER CART MODAL (Responsive Drawer)
-// ===============================
-function renderCart() {
-  if (cart.length === 0) {
-    cartModal.innerHTML = `
-      <div class="flex justify-between items-center mb-6">
-        <h2 class="text-xl font-bold">Your Cart</h2>
-        <button onclick="closeCart()" class="text-2xl">&times;</button>
-      </div>
-      <p class="text-gray-500">Your cart is empty.</p>
-    `;
-    return;
-  }
-
-  const totalPrice = cart.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0,
-  );
-
-  cartModal.innerHTML = `
-    <div class="flex justify-between items-center mb-6">
-      <h2 class="text-xl font-bold">Your Cart</h2>
-      <button onclick="closeCart()" class="text-2xl">&times;</button>
-    </div>
-
-    ${cart
-      .map(
-        (item) => `
-        <div class="flex justify-between items-center mb-4">
-          <div class="flex gap-3">
-            <img src="${item.image}" class="w-14 h-14 object-contain">
-            <div>
-              <p class="text-sm line-clamp-2">${item.title}</p>
-              <p class="font-bold">$${(item.price * item.quantity).toFixed(2)}</p>
-              <div class="flex items-center gap-2 mt-1">
-                <button class="bg-gray-200 px-2 rounded" onclick="updateQuantity(${item.id}, -1)">−</button>
-                <span>${item.quantity}</span>
-                <button class="bg-gray-200 px-2 rounded" onclick="updateQuantity(${item.id}, 1)">+</button>
-              </div>
-            </div>
-          </div>
-          <button class="text-red-500 font-bold" onclick="removeFromCart(${item.id})">×</button>
-        </div>
-      `,
-      )
-      .join("")}
-
-    <hr class="my-4">
-
-    <div class="flex justify-between font-bold text-lg">
-      <span>Total:</span>
-      <span>$${totalPrice.toFixed(2)}</span>
-    </div>
-
-    <button onclick="checkout()" class="bg-blue-800 text-white py-3 rounded w-full mt-6 hover:bg-blue-700 transition">
-      Checkout
-    </button>
-  `;
-}
-
-// ===============================
-// OPEN / CLOSE CART
-// ===============================
-function openCart() {
-  cartModal.classList.remove("translate-x-full");
-}
-function closeCart() {
-  cartModal.classList.add("translate-x-full");
-}
-
-// ===============================
-// CHECKOUT
-// ===============================
-function checkout() {
-  if (cart.length === 0) return;
-
-  alert("Payment Successful ✅");
-
-  cart = [];
-  localStorage.setItem("cart", JSON.stringify(cart));
-  updateCartCount();
-  renderCart();
-  renderProducts(allProducts);
-  closeCart();
 }
 
 // ===============================
@@ -247,6 +230,14 @@ async function applyFilters() {
   }
 }
 
+function clearFilters() {
+  if (categoryFilter) categoryFilter.value = "All";
+  if (priceFilter) priceFilter.value = "All Prices";
+  if (sortFilter) sortFilter.value = "None";
+  if (searchInput) searchInput.value = "";
+  applyFilters();
+}
+
 // ===============================
 // INIT AFTER DOM CONTENT LOADED
 // ===============================
@@ -255,22 +246,33 @@ document.addEventListener("DOMContentLoaded", () => {
   categoryFilter = document.getElementById("categoryFilter");
   priceFilter = document.getElementById("priceFilter");
   sortFilter = document.getElementById("sortFilter");
+  resultsCount = document.getElementById("resultsCount");
   searchInput = document.querySelector(
     "input[placeholder='Search products...']",
   );
 
-  // Select BOTH desktop & mobile cart icons & badges
-  cartIcons = document.querySelectorAll("nav img[src*='Cart']");
-  cartCounts = document.querySelectorAll("nav .relative span");
+  // Shared cart: badge + drawer + add/remove handling.
+  Cart.init();
 
-  // Create responsive cart modal
-  cartModal = document.createElement("div");
-  cartModal.className =
-    "fixed inset-y-0 right-0 w-full sm:max-w-md bg-white shadow-2xl p-5 overflow-y-auto transition-transform duration-300 transform translate-x-full z-50";
-  document.body.appendChild(cartModal);
+  // Keep the "in cart" state on the cards up to date.
+  Cart.onChange(() => renderProductsFromState());
 
-  // Add event listeners to open cart from any icon
-  cartIcons.forEach((icon) => icon.addEventListener("click", openCart));
+  // Add-to-cart via delegation so freshly rendered cards always work.
+  if (Allproducts) {
+    Allproducts.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-add-to-cart]");
+      if (!button) return;
+
+      const id = button.getAttribute("data-add-to-cart");
+      const product = allProducts.find((p) => String(p.id) === String(id));
+      if (product) Cart.add(product, 1);
+    });
+  }
+
+  // Clear filters works from the sidebar button AND from the empty state.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-clear-filters]")) clearFilters();
+  });
 
   // Filters & search
   if (categoryFilter) categoryFilter.addEventListener("change", applyFilters);

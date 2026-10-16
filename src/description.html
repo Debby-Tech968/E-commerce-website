@@ -1,27 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Details</title>
   <link href="./output.css" rel="stylesheet">
 </head>
-<body class="bg-gray-100">
+<body class="bg-gray-50 min-h-screen">
 
-  <div class="max-w-6xl mx-auto p-6">
+  <!-- Slim header so the cart is reachable from this page -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
 
-    <!-- Back Button -->
-    <a href="cyber.html" class="text-blue-600 underline mb-6 inline-block">
-      ← Back to Products
+      <a href="/src/cyber.html" class="inline-flex items-center gap-3">
+        <img src="/src/Assest/New folder/Logo.png" alt="Home" class="h-8 w-auto">
+      </a>
+
+      <div class="flex items-center gap-4">
+        <a href="/src/product.html" class="hidden sm:inline text-sm font-medium text-gray-600 hover:text-blue-900 transition">
+          All products
+        </a>
+
+        <div class="relative" data-cart-open>
+          <img src="/src/Assest/New folder/32px/Cart.png" alt="Cart" class="w-6 cursor-pointer">
+          <span data-cart-count class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-semibold w-5 h-5 rounded-full items-center justify-center">0</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <a href="/src/product.html"
+       class="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-900 mb-5 sm:mb-6 transition">
+      <span aria-hidden="true">&larr;</span> Back to products
     </a>
 
-    <!-- Product Container -->
     <div id="productDetails"
-         class="bg-white rounded shadow-lg p-8 flex flex-col md:flex-row gap-10">
+         class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8">
     </div>
 
-  </div>
+  </main>
 
   <script src="api.js"></script>
+  <script src="cart.js"></script>
   <script src="description.js"></script>
 </body>
 </html>

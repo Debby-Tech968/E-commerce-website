@@ -20,10 +20,14 @@ function handleSignup(event) {
 
   const emailInput = document.getElementById("email");
   const passwordInput = document.getElementById("password");
+  const firstNameInput = document.getElementById("firstName");
+  const lastNameInput = document.getElementById("lastName");
   const messageBox = document.getElementById("message");
 
   const email = emailInput.value.trim();
   const password = passwordInput.value.trim();
+  const firstName = firstNameInput ? firstNameInput.value.trim() : "";
+  const lastName = lastNameInput ? lastNameInput.value.trim() : "";
 
   // Clear previous message
   messageBox.textContent = "";
@@ -54,8 +58,10 @@ function handleSignup(event) {
   }
 
   const newUser = {
+    firstName,
+    lastName,
     email,
-    password, // ⚠
+    password, // ⚠ stored in plain text — demo only, not real auth
     created_at: new Date().toISOString(),
   };
 

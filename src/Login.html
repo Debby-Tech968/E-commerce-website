@@ -1,60 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./output.css">
-    <title>Login Page</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./output.css">
+  <title>Login &mdash; CyberSpace</title>
 </head>
-<body>
-    <div>
 
-        <div>
-            
+<body class="bg-black">
+  <div class="min-h-screen flex items-center justify-center px-4 py-10 relative overflow-hidden">
+
+    <!-- Glow accents -->
+    <div class="pointer-events-none absolute -top-32 -left-32 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 -right-32 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-purple-600/20 blur-3xl"></div>
+
+    <!-- Card -->
+    <div class="relative w-full max-w-md bg-white shadow-2xl rounded-2xl p-6 sm:p-8">
+
+      <a href="/src/index.html" class="block">
+        <img
+          src="/src/Assest/New folder/Logo.png"
+          alt="CyberSpace"
+          class="h-10 w-auto mx-auto mb-5" />
+      </a>
+
+      <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">Welcome back</h1>
+
+      <form class="flex flex-col gap-4" onsubmit="handleLogin(event)">
+
+        <div class="flex flex-col">
+          <label for="email" class="text-gray-700 text-sm font-medium mb-1">Email</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
         </div>
 
-        <div class="min-h-screen flex items-center justify-center bg-black">
+        <div class="flex flex-col">
+          <label for="password" class="text-gray-700 text-sm font-medium mb-1">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+        </div>
 
-            
-            <!-- Form Container -->
-            <div  class="bg-white shadow-lg rounded-lg p-8 md:w-full max-w-md">
-                <a href="/src/index.html"><img src="/src/Assest/New folder/Logo.png" alt="" class="flex mt-5 mb-5 items-center justify-center mx-auto"></a>
+        <p id="message" class="text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
 
-                <form class="flex flex-col gap-4" onsubmit="handleLogin(event)">
-                    <!-- Email -->
-                    <div class="flex flex-col">
-                        <label class="text-gray-700 font-medium mb-1">Email</label>
-                        <input
-                            type="email"
-                            placeholder="Enter your email" id="email"
-                            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        >
-                    </div>
+        <button
+          type="submit"
+          class="bg-blue-600 text-white py-3 rounded-xl hover:bg-blue-700 font-semibold transition duration-200 active:scale-[0.99]">
+          Login
+        </button>
 
-                    <!-- Password -->
-                    <div class="flex flex-col">
-                        <label class="text-gray-700 font-medium mb-1">Password</label>
-                        <input
-                            type="password"
-                            placeholder="Enter your password" id="password"
-                            class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        >
-                    </div>
+        <p class="text-center text-gray-500 text-sm">
+          Don't have an account?
+          <a href="/src/create-acct.html" class="text-blue-600 font-medium hover:underline">Sign up</a>
+        </p>
 
-                    <p id="message" class="text-sm text-red-500"></p>
-
-                    <!-- Submit Button -->
-                    <button
-                        type="submit"
-                        class="bg-blue-500 text-white font-medium py-2 rounded hover:bg-blue-600 transition duration-200 hover:-translate-y-1 "
-                    >
-                        Login
-                    </button>
-                </form>
-            </div>
+      </form>
     </div>
+  </div>
 
-
-    <script src="Login.js"></script>
+  <script src="Login.js"></script>
 </body>
 </html>
