@@ -18,13 +18,21 @@ let cartModal;
 // ===============================
 async function getAllProducts() {
   try {
-    const response = await fetch("https://fakestoreapi.com/products");
-    allProducts = await response.json();
-    renderProducts(allProducts);
+    // One cached request, shared by every page via api.js.
+    allProducts = await api.getProducts();
     updateCartCount();
     renderCart();
+    applyFilters(); // render using the current filter values
   } catch (error) {
-    console.error("Error fetching products:", error);
+    console.error("Error fetching products:", error.message);
+
+    if (Allproducts) {
+      Allproducts.innerHTML = `
+        <p class="col-span-full text-center text-red-600 text-lg mt-10">
+          ${error.message}
+        </p>
+      `;
+    }
   }
 }
 
@@ -208,42 +216,35 @@ function checkout() {
 // ===============================
 // FILTERS & SEARCH
 // ===============================
-function applyFilters() {
-  let filtered = [...allProducts];
+// Delegates all filtering/sorting to api.js so the logic lives in
+// one place and results benefit from the shared cache.
+async function applyFilters() {
+  const price = priceFilter ? priceFilter.value : "";
 
-  const category = categoryFilter.value;
-  if (category && category !== "All") {
-    filtered = filtered.filter(
-      (p) => p.category.toLowerCase() === category.toLowerCase(),
-    );
+  let min;
+  let max;
+
+  if (price === "$100 - $200+") {
+    min = 100;
+  } else if (price && price !== "All Prices") {
+    const parts = price.replace(/\$/g, "").split("-");
+    min = Number(parts[0]);
+    max = Number(parts[1]);
   }
 
-  const price = priceFilter.value;
-  if (price) {
-    if (price === "$100 - $200+")
-      filtered = filtered.filter((p) => p.price >= 100);
-    else {
-      const [min, max] = price.replace(/\$/g, "").split("-").map(Number);
-      filtered = filtered.filter((p) => p.price >= min && p.price <= max);
-    }
+  try {
+    const filtered = await api.getProducts({
+      category: categoryFilter ? categoryFilter.value : "All",
+      search: searchInput ? searchInput.value : "",
+      sort: sortFilter ? sortFilter.value : "None",
+      min: min,
+      max: max,
+    });
+
+    renderProducts(filtered);
+  } catch (error) {
+    console.error("Filter error:", error.message);
   }
-
-  const sort = sortFilter.value;
-  if (sort === "Name A-Z")
-    filtered.sort((a, b) => a.title.localeCompare(b.title));
-  if (sort === "Name Z-A")
-    filtered.sort((a, b) => b.title.localeCompare(a.title));
-  if (sort === "Price Low-High") filtered.sort((a, b) => a.price - b.price);
-  if (sort === "Price High-Low") filtered.sort((a, b) => b.price - a.price);
-
-  const searchTerm = searchInput.value.toLowerCase();
-  if (searchTerm) {
-    filtered = filtered.filter((p) =>
-      p.title.toLowerCase().includes(searchTerm),
-    );
-  }
-
-  renderProducts(filtered);
 }
 
 // ===============================

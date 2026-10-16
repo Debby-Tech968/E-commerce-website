@@ -40,25 +40,93 @@
   </nav>
 
 
-  <!-- NAV BAR FOR MOBILE SCREEN -->
+ <!-- NAV BAR FOR MOBILE SCREEN -->
 
-  <nav class="flex items-center justify-between md:flex xl:hidden sticky top-0 bg-[#FFFFFF] shadow-md px-4 py-3">
-    <a href="/src/index.html"><img src="/src/Assest/New folder/Logo.png" alt="Logo" class="m-4"></a>
+<nav class=" flex items-center justify-between xl:hidden sticky top-0 bg-white shadow-md px-4 py-3" style="z-index:50;">
+
+
+  <!-- LOGO -->
+
+  <a href="/src/index.html">
+    <img 
+    src="/src/Assest/New folder/Logo.png" 
+    alt="Logo" 
+    class="w-24">
+  </a>
+
+
+  <!-- RIGHT SIDE: CART + HAMBURGER -->
+
+  <div style="display:flex; align-items:center; gap:20px;">
+
+    <!-- CART -->
 
     <div class="relative">
-        <img src="/src/Assest/New folder/32px/Cart.png" alt="" class="w-6 cursor-pointer">
-        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-          0
-        </span>
-      </div>
 
-    <div id="menutoggle"class="hidden absolute top-16 right-0 bg-black text-white text-[24px] flex-col gap-4 p-6 rounded-lg shadow-lg">
-      <h1 class="cursor-pointer hover:text-gray-400">Home</h1>
-      <a href="/src/product.html" class="cursor-pointer hover:text-gray-400">Product</a>
-      <h1 class="cursor-pointer hover:text-gray-400">Contact Us</h1>
-      <h1 class="cursor-pointer hover:text-gray-400">About</h1>
+      <img 
+      src="/src/Assest/New folder/32px/Cart.png" 
+      alt="Cart" 
+      class="w-6 cursor-pointer">
+
+      <span 
+      id="cartCount" 
+      class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+
+        0
+
+      </span>
+
     </div>
- </nav>
+
+    <!-- HAMBURGER BUTTON -->
+
+    <button 
+    id="hamburgerBtn"
+    aria-label="Open menu"
+    aria-expanded="false"
+    style="display:flex; flex-direction:column; justify-content:center; gap:6px; width:28px; height:28px; padding:0; background:transparent; border:none; cursor:pointer; z-index:60;">
+
+      <span class="hamburger-line" style="display:block; width:100%; height:3px; background-color:#000; border-radius:2px; transition:transform 0.2s ease;"></span>
+      <span class="hamburger-line" style="display:block; width:100%; height:3px; background-color:#000; border-radius:2px; transition:opacity 0.2s ease;"></span>
+      <span class="hamburger-line" style="display:block; width:100%; height:3px; background-color:#000; border-radius:2px; transition:transform 0.2s ease;"></span>
+
+    </button>
+
+  </div>
+
+
+  <!-- MOBILE DROPDOWN -->
+
+  <div 
+  id="menutoggle"
+  class="hidden absolute top-full right-4 mt-2 bg-black text-white text-lg flex-col gap-4 p-6 rounded-lg shadow-lg"
+  style="min-width:200px; z-index:55;">
+
+
+    <a href="/src/cyber.html" class="cursor-pointer hover:text-gray-400">
+      Home
+    </a>
+
+
+    <a href="/src/product.html" class="cursor-pointer hover:text-gray-400">
+      Product
+    </a>
+
+
+    <a href="/src/contactus.html" class="cursor-pointer hover:text-gray-400">
+      Contact Us
+    </a>
+
+
+    <a href="/src/about.html" class="cursor-pointer hover:text-gray-400">
+      About
+    </a>
+
+
+  </div>
+
+
+</nav>
 
 
   <!-- MAIN CONTENT -->
@@ -85,6 +153,7 @@
       <div class="mb-6">
         <h2 class="font-semibold mb-2">Price Range</h2>
         <select class="border border-gray-300 rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-black" id="priceFilter">
+          <option>All Prices</option>
           <option>$0 - $50</option>
           <option>$50 - $100</option>
           <option>$100 - $200+</option>
@@ -119,7 +188,49 @@
 
   </div>
 
+  <script src="api.js"></script>
   <script src="products.js"></script>
+
+  <script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const menutoggle = document.getElementById('menutoggle');
+    const hamburgerLines = hamburgerBtn.querySelectorAll('.hamburger-line');
+
+    function openMenu() {
+      menutoggle.classList.remove('hidden');
+      menutoggle.classList.add('flex');
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      hamburgerLines[0].style.transform = 'translateY(9px) rotate(45deg)';
+      hamburgerLines[1].style.opacity = '0';
+      hamburgerLines[2].style.transform = 'translateY(-9px) rotate(-45deg)';
+    }
+
+    function closeMenu() {
+      menutoggle.classList.remove('flex');
+      menutoggle.classList.add('hidden');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerLines[0].style.transform = 'none';
+      hamburgerLines[1].style.opacity = '1';
+      hamburgerLines[2].style.transform = 'none';
+    }
+
+    hamburgerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = menutoggle.classList.contains('flex');
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    menutoggle.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      const clickedInsideNav = e.target.closest('nav');
+      if (!clickedInsideNav && menutoggle.classList.contains('flex')) {
+        closeMenu();
+      }
+    });
+  </script>
 
 </body>
 </html>

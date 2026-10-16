@@ -6,11 +6,7 @@ const productId = params.get("id");
 
 async function getProduct() {
   try {
-    const response = await fetch(
-      `https://fakestoreapi.com/products/${productId}`,
-    );
-
-    const product = await response.json();
+    const product = await api.getProduct(productId);
 
     if (!product || !product.id) {
       productContainer.innerHTML = `
@@ -82,7 +78,7 @@ async function getProduct() {
   } catch (error) {
     productContainer.innerHTML = `
       <p class="text-red-600 text-xl text-center w-full mt-10">
-        Something went wrong. Please try again.
+        ${error.message || "Something went wrong. Please try again."}
       </p>
     `;
   }

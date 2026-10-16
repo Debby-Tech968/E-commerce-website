@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/src/index.html" }
+  ],
+  "redirects": [
+    { "source": "/src/login.html", "destination": "/src/Login.html", "permanent": false }
+  ]
+}

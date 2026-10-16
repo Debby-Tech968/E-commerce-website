@@ -10,6 +10,12 @@ const logoutBtn = document.getElementById("logout");
 
 let cart = [];
 
+// Safely shorten an API description for the product cards.
+function truncate(text, maxLength) {
+  const value = String(text == null ? "" : text);
+  return value.length > maxLength ? value.slice(0, maxLength) + "..." : value;
+}
+
 logoutBtn.addEventListener("click", function () {
   localStorage.removeItem("email");
   localStorage.removeItem("password");
@@ -23,17 +29,13 @@ menuicon.addEventListener("click", function () {
 
 async function getProducts() {
   try {
-    // First API
-    const response = await fetch("https://fakestoreapi.com/products?limit=8");
-    const products = await response.json();
-
-    // Second API
-    const response2 = await fetch("https://fakestoreapi.com/products?limit=4");
-    const products2 = await response2.json();
-
-    //Thrid API
-    const response3 = await fetch("https://fakestoreapi.com/products?limit=4");
-    const products3 = await response3.json();
+    // All three sections read from the same cached request in api.js,
+    // so the network is hit once instead of three separate times.
+    const [products, products2, products3] = await Promise.all([
+      api.getProducts({ limit: 8 }),
+      api.getProducts({ limit: 4 }),
+      api.getProducts({ limit: 4 }),
+    ]);
 
     // First Product Section
     const productCards = products.map(function (product) {
@@ -42,7 +44,7 @@ async function getProducts() {
           <img src="${product.image}" alt="${product.title}" class="w-32 h-32 object-contain mb-4 p-4 mx-auto">
           <h2 class="font-semibold text-lg mb-2">${product.title}</h2>
 
-          <p class="text-gray-500 font-light mb-2 mt-auto">${product.description.length > 60 ? product.description.slice(0, 60) + "..." : product.description}</p>
+          <p class="text-gray-500 font-light mb-2 mt-auto">${truncate(product.description, 60)}</p>
           <p class="text-blue-800 font-bold mb-2 mt-auto">$${product.price}</p>
           <a href="/src/description.html?id=${product.id}" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 hover:text-black border border-black mt-auto md:w-65 text-center">
             View Details
@@ -62,7 +64,7 @@ async function getProducts() {
             product.title
           }" class="w-40 h-40 object-contain">
           <h2 class="font-bold text-xl mb-2 text-blue-800">${product.title}</h2>
-          <p class="text-gray-500 font-light mb-2 mt-auto">${product.description.length > 60 ? product.description.slice(0, 60) + "..." : product.description}</p>
+          <p class="text-gray-500 font-light mb-2 mt-auto">${truncate(product.description, 60)}</p>
           <p class="text-blue-900 font-extrabold mb-2 text-lg mt-auto">$${product.price}</p>
           <a href="/src/description.html?id=${product.id}" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 hover:text-black border border-black mt-auto md:w-65 text-center">
             View details
@@ -75,7 +77,6 @@ async function getProducts() {
 
     //Thrid product section
     const productCards3 = products3.map(function (product) {
-      console.log("Product:", product);
       const discountPercent = 50;
       const discountedPrice = (
         product.price -
@@ -92,11 +93,7 @@ async function getProducts() {
       <h2 class="text-[16px] mb-2">${product.title}</h2>
 
       <p class="text-gray-500 font-light mb-2 mt-auto">
-        ${
-          product.description.length > 60
-            ? product.description.slice(0, 60) + "..."
-            : product.description
-        }
+        ${truncate(product.description, 60)}
       </p>
 
       <!-- Price Section -->
@@ -141,11 +138,7 @@ categories.forEach(category => {
     const selectedCategory = this.dataset.category;
 
     try {
-      const response = await fetch(
-        `https://fakestoreapi.com/products/category/${selectedCategory}`
-      );
-
-      const products = await response.json();
+      const products = await api.getProductsByCategory(selectedCategory);
 
       // If category has no products
       if (!products || products.length === 0) {
